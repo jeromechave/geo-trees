@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.9 (2026-12-12)
+
+### Added
+- Sites map: a third background, "Positron" (OpenFreeMap's light grey style, close
+  to the original GEO-TREES map), between "Outdoors" (still the default) and
+  "Satellite". It shows no place names either.
+
 ## 2.1.8 (2026-12-11)
 
 ### Changed
