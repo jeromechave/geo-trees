@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.11 (2026-12-12)
+
+### Changed
+- Sites map: overlapping bars and names push each other apart in the direction
+  from one to the other (relative to their size), instead of always along the axis
+  of least overlap. Crowded spots now spread out around their sites, left, right
+  and diagonally, instead of piling up in a vertical column. A spring keeps each
+  bar as close to its site as the others allow; bars also move off other sites'
+  dots. Leader lines may pass under other bars (`src/lib/repel.js`).
+
 ## 2.1.10 (2026-12-12)
 
 ### Changed

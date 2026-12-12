@@ -252,7 +252,8 @@ function layoutMarkers() {
     if (!withLabels) return { x: point.x, y: point.y, width: BAR.width, height: BAR.height }
     // the box covers the bar and the name above it
     const height = BAR.height + LABEL.gap + LABEL.height
-    return { x: point.x, y: point.y - (height - BAR.height) / 2, width: Math.max(BAR.width, labelWidth(site)), height }
+    const dotOffsetY = (height - BAR.height) / 2 // the site's dot is at the bar, below the name
+    return { x: point.x, y: point.y - dotOffsetY, width: Math.max(BAR.width, labelWidth(site)), height, dotOffsetY }
   })
   // 5 px between bars, so a hovered or selected (enlarged) bar never touches another
   const offsets = repel(items, { gap: 5 })
