@@ -112,7 +112,7 @@
 
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import { MAP_LAYERS, MEASUREMENT_STATES, MEASUREMENTS } from '@/config'
+import { MAP_LABELS, MAP_LAYERS, MEASUREMENT_STATES, MEASUREMENTS } from '@/config'
 import { linkLabels, loadMapSites, slugify } from '@/lib/sheets'
 import { loadMapLibre, supportsWebGL } from '@/lib/maplibre'
 import { repel } from '@/lib/repel'
@@ -178,8 +178,16 @@ function styleFor(layer) {
   }
 }
 
+// Removes the background map's names (place names, road numbers, points of interest):
+// in a MapLibre style they are all "symbol" layers. Land, sea, borders, rivers and
+// roads stay. MAP_LABELS (config.js) keeps them.
+function withoutLabels(previous, next) {
+  if (MAP_LABELS) return next
+  return { ...next, layers: next.layers.filter((layer) => layer.type !== 'symbol') }
+}
+
 watch(activeLayer, (id) => {
-  if (map.value) map.value.setStyle(styleFor(MAP_LAYERS.find((layer) => layer.id === id)), { diff: false })
+  if (map.value) map.value.setStyle(styleFor(MAP_LAYERS.find((layer) => layer.id === id)), { diff: false, transformStyle: withoutLabels })
 })
 
 // ---------- site markers ----------
@@ -361,6 +369,7 @@ onMounted(async () => {
     map.value = new maplibregl.Map({
       container: mapElement.value,
       style: styleFor(MAP_LAYERS[0]),
+      transformStyle: withoutLabels,
       center: [0, 10],
       zoom: 1.5,
       minZoom: -1, // low enough for all sites to fit on a phone screen

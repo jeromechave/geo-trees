@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.8 (2026-12-11)
+
+### Changed
+- Sites map: the background map no longer shows place names (countries, cities,
+  seas, road numbers, points of interest), so the map is less crowded around the
+  sites' names. Land, sea, borders, rivers and roads are unchanged. OpenFreeMap has
+  no style without names, so they are removed as the style loads (MapLibre
+  `transformStyle`). `VITE_MAP_LABELS=true` in `.env.local` shows them again.
+
 ## 2.1.7 (2026-12-11)
 
 ### Changed
