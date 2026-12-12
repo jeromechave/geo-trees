@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.1.6 (2026-12-11)
+
+### Changed
+- Easier-to-read body text: 18 px on wide screens (was 17 px) and 17 px below
+  1140 px wide (was 15 px). Running text is limited to about 70 characters per line
+  (it ran to about 150 in the full 1130 px column); images and maps keep the full
+  width. Applies to `.default-text` (`src/styles/commons.scss`) and the home page
+  introduction.
+
+### Fixed
+- Project page: "French Guina" → "French Guiana" (photo caption), "100 core BRM
+  sites consists of" → "consist of", "10 km2" → "10 km²".
+- Data and Contact pages: English punctuation, no space before a colon ("here:",
+  "Date:").
+
 ## 2.1.5 (2026-10-26)
 
 ### Added

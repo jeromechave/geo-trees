@@ -13,7 +13,7 @@
     <div class="content-section section-light">
       <div class="content-wrapper">
         <h2>Download our terms of reference</h2>
-        <span class="default-text">Date : 15/07/2025. This is an evolving document and we are happy to discuss this with partners.</span>
+        <span class="default-text">Date: 15/07/2025. This is an evolving document and we are happy to discuss this with partners.</span>
         <div class="link-container">
           <a v-for="file in termsOfReference" :key="file.url" class="link-text" :href="file.url" download target="_blank" rel="noopener">
             <svg viewBox="0 0 512 512" aria-hidden="true"><path :d="downloadIcon" /></svg>
@@ -21,7 +21,7 @@
           </a>
         </div>
         <h2>Download our code of conduct </h2>
-        <span class="default-text">Date : 15/04/2026.</span>
+        <span class="default-text">Date: 15/04/2026.</span>
         <div class="link-container">
           <a v-for="file in codeOfConduct" :key="file.url" class="link-text" :href="file.url" download target="_blank" rel="noopener">
             <svg viewBox="0 0 512 512" aria-hidden="true"><path :d="downloadIcon" /></svg>

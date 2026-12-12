@@ -80,11 +80,13 @@ const base = import.meta.env.BASE_URL
           span{
             display: inline-block;
             text-align: left;
-            font-size: 17px;
+            font-size: 18px;
             color: #213043;
             font-family: "Lato-Regular";
             padding: 10px 20px;
             line-height: 1.75;
+            // about 70 characters per line, as .default-text in commons.scss
+            max-width: 70ch;
             a{
               color: #53A034;
               text-decoration: none;

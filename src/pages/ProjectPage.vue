@@ -58,7 +58,7 @@
           </div>
           <div class="img-carroussel-item">
             <img loading="lazy" decoding="async" src="@/assets/Inventaire_sol.jpg" alt="Forest inventory in Paracou, French Guiana"/>
-            <span class="img-carroussel-text">Iris-Amata Dion,  Paracou Forest French Guina</span>
+            <span class="img-carroussel-text">Iris-Amata Dion, Paracou Forest, French Guiana</span>
           </div>
         </div>
       </div>
@@ -68,7 +68,7 @@
       <div class="content-wrapper">
         <h2>Airborne Laser Scanning (ALS)</h2>
         <span class="cartouche-text">GOALS</span>
-        <span class="default-text">To scale the plot-level measurements of forest biomass across landscapes, typically 10 km2 (1000 ha) or more. ALS of forests is essential for the validation of satellite-based biomass sensors.</span>
+        <span class="default-text">To scale the plot-level measurements of forest biomass across landscapes, typically 10 km² (1000 ha) or more. ALS of forests is essential for the validation of satellite-based biomass sensors.</span>
         <span class="cartouche-text">METHODOLOGY</span>
         <span class="default-text">Airborne laser scanning uses the time of flight of laser pulses emitted by an aircraft (manned or unmanned) to scan the vertical structure of the forest. For these measurements, very-high resolution (less than 1m) maps of canopy height can be produced. Canopy height is the difference between the top of canopy and ground elevations.</span>
       </div>
@@ -116,7 +116,7 @@
     <div class="content-section section-green">
       <div class="content-wrapper">
         <h2>How is implementation carried out?</h2>
-        <span class="default-text">At least 100 core BRM sites consists of long-term intensive measurements of forest biomass. An additional 200 supplementary BRM sites involve less intensive biomass sampling, ensuring full representation of the main environmental and anthropogenic dimensions over which forests occur globally.</span><br/>
+        <span class="default-text">At least 100 core BRM sites consist of long-term intensive measurements of forest biomass. An additional 200 supplementary BRM sites involve less intensive biomass sampling, ensuring full representation of the main environmental and anthropogenic dimensions over which forests occur globally.</span><br/>
       </div>
     </div>
   </div>
