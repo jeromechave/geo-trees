@@ -55,12 +55,12 @@ export const MAP_LAYERS = [
   }
 ]
 
-// Colours shared by the measurement squares and the status filters.
-// Each state is also shown by how full its square is (empty, half, full), so it can
-// be read without telling colours apart (colour blindness, greyscale printing).
-const RED = '#D7372B'
-const ORANGE = '#F28E1C'
-const GREEN = '#53A034'
+// Colours of the measurement squares and the legend. Every square is filled (a
+// solid "traffic light"), as on the original GEO-TREES site map; the state is shown
+// by colour only, so screen readers get it from each bar's label (markerDescription).
+const RED = '#D2241E'
+const ORANGE = '#FD8E29'
+const GREEN = '#19AF1D'
 
 // State of each measurement (columns G, H, I of the "Data" tab). "aliases" are the
 // values accepted in those cells; case, accents and extra spaces are ignored.
@@ -69,21 +69,18 @@ export const MEASUREMENT_STATES = [
     id: 'not-started',
     label: 'Planned',
     color: RED,
-    fill: 'empty',
     aliases: ['', '0', 'no', 'non', 'n', 'false', 'not started', 'todo', 'to do', 'futur', 'future', 'planned', 'prévu']
   },
   {
     id: 'ongoing',
     label: 'Ongoing',
     color: ORANGE,
-    fill: 'half',
     aliases: ['en cours', 'ongoing', 'in progress', 'started', 'partial', 'current']
   },
   {
     id: 'completed',
     label: 'Completed',
     color: GREEN,
-    fill: 'full',
     aliases: ['1', 'yes', 'y', 'x', 'oui', 'true', 'done', 'completed', 'complete', 'réalisé', 'terminé', 'fait']
   }
 ]

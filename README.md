@@ -84,12 +84,13 @@ Each site is drawn as a bar of three squares, left to right: **ALS**, **TLS**,
 
 | Cell value (case and accents ignored) | Square |
 | --- | --- |
-| `Planned`, empty, `0`, `no`, `not started`, `futur` | planned: empty, red outline |
-| `Ongoing`, `en cours`, `in progress`, `started`, `partial` | ongoing: half filled, orange |
-| `Completed`, `1`, `yes`, `x`, `done`, `réalisé` | completed: filled, green |
+| `Planned`, empty, `0`, `no`, `not started`, `futur` | planned: red |
+| `Ongoing`, `en cours`, `in progress`, `started`, `partial` | ongoing: orange |
+| `Completed`, `1`, `yes`, `x`, `done`, `réalisé` | completed: green |
 
-The fill level (empty, half, full) carries the state on its own, so the map can be
-read with colour blindness or in greyscale; the colours add a second cue.
+Every square is filled ("traffic lights", as on the original GEO-TREES map), so the
+state is shown by colour only. Red and green look alike to many colour-blind
+visitors; screen readers announce each site's states from the bar's label.
 
 When bars would overlap, they push each other apart; a thin line links a moved
 bar to a dot at the site's true position. The layout is recalculated at every zoom.
