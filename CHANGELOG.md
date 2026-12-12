@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.12 (2026-12-12)
+
+### Added
+- A footer on every page: "GEO-TREES is a program of the Group on Earth
+  Observations (GEO). Please contact us at contact@geo-trees.org", with links to
+  the GEO website and the contact address (`src/components/SiteFooter.vue`, added
+  once by `mountPage()` in `src/main.js`). On short pages it sits at the bottom of
+  the window.
+
 ## 2.1.11 (2026-12-12)
 
 ### Changed
