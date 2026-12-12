@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.10 (2026-12-12)
+
+### Changed
+- Sites map: site names appear from zoom 1.8 (was 3), i.e. on a view from the
+  Americas to Australia on a desktop screen, one zoom step in from the opening view.
+
 ## 2.1.9 (2026-12-12)
 
 ### Added

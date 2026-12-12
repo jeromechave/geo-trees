@@ -123,10 +123,11 @@ const props = defineProps({
 })
 const emit = defineEmits(['sites-loaded', 'show-in-directory'])
 
-// Site names appear from this zoom level: a regional view (about 110° of longitude
-// across a desktop map). Lower values show names on wider views, at the cost of
-// bars pushed further from their sites in dense regions (India, South-East Asia).
-const LABEL_ZOOM = 3
+// Site names appear from this zoom level: on a desktop map, a view from the Americas
+// to Australia (about 240° of longitude across 1300 px), one zoom step in from the
+// opening view. Lower values show names on wider views, at the cost of bars pushed
+// further from their sites in dense regions (India, South-East Asia).
+const LABEL_ZOOM = 1.8
 
 // Size of a site's bar in pixels (keep in sync with .site-bar in the styles)
 // 3 filled squares of 10 × 10 px side by side, with a thin white outline
