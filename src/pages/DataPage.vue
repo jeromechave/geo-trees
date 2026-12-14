@@ -6,7 +6,7 @@
       <div class="content-wrapper">
         <h1>Forest Plot Biomass data</h1>
         <h2>Data portal</h2>
-        <span class="default-text">DATA.GEO-TREES is the data portal of the GEO-TREES initiative. Access data here : <a href="https://data.geo-trees.org/" target="_blank" rel="noopener">data.geo-trees.org</a></span>
+        <span class="default-text">DATA.GEO-TREES is the data portal of the GEO-TREES initiative. Access data here: <a href="https://data.geo-trees.org/" target="_blank" rel="noopener">data.geo-trees.org</a></span>
       </div>
     </div>
 
@@ -20,7 +20,7 @@
     <div class="content-section section-dark">
       <div class="content-wrapper">
         <h2>GEO-TREES computing resources</h2>
-        <span class="default-text">The code developed by the GEO-TREES initiative is available here : <a href="https://github.com/GEO-TREES" target="_blank" rel="noopener">github.com/GEO-TREES</a></span>
+        <span class="default-text">The code developed by the GEO-TREES initiative is available here: <a href="https://github.com/GEO-TREES" target="_blank" rel="noopener">github.com/GEO-TREES</a></span>
       </div>
     </div>
 
