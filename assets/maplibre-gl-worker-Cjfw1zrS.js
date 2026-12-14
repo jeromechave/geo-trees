@@ -1,0 +1,1 @@
+var e=`/geo-trees/assets/maplibre-gl-worker-VaXr2Fck.js`;export{e as default};
