@@ -37,7 +37,7 @@
         </p>
         <ul class="legend-states">
           <li v-for="state in MEASUREMENT_STATES" :key="state.id">
-            <span class="swatch" :class="'fill-' + state.fill" :style="{ '--c': state.color }" aria-hidden="true"></span>{{ state.label }}
+            <span class="swatch" :style="{ '--c': state.color }" aria-hidden="true"></span>{{ state.label }}
           </li>
         </ul>
       </div>
@@ -129,10 +129,11 @@ const emit = defineEmits(['sites-loaded', 'show-in-directory'])
 const LABEL_ZOOM = 3
 
 // Size of a site's bar in pixels (keep in sync with .site-bar in the styles)
-// 3 squares of 6 px with 1 px between them (no frame)
-const BAR = { width: 20, height: 6 }
-// Site name above the bar: height, gap to the bar, and font used to measure it
-const LABEL = { height: 22, gap: 6, font: '12px Lato-Bold, sans-serif', padding: 18 }
+// 3 filled squares of 10 × 10 px side by side, with a thin white outline
+const BAR = { width: 30, height: 10 }
+// Site name above the bar (plain bold text with a white halo): height, gap to the
+// bar, and font used to measure it (same font as .site-marker-label)
+const LABEL = { height: 14, gap: 3, font: 'bold 10.5px Arial, Helvetica, sans-serif', padding: 8 }
 
 const mapElement = ref(null)
 const panel = ref(null)
@@ -201,7 +202,7 @@ function barElement(site) {
   label.textContent = site.name // textContent: names from the sheet are never parsed as HTML
   const squares = MEASUREMENTS.map((measurement) => {
     const state = stateOf(site, measurement)
-    return `<span class="site-bar-square fill-${state.fill}" style="--c:${state.color}"></span>`
+    return `<span class="site-bar-square" style="--c:${state.color}"></span>`
   }).join('')
   element.innerHTML = `<span class="site-marker-body">${label.outerHTML}<span class="site-bar">${squares}</span></span>`
   element.setAttribute('role', 'button')
@@ -411,6 +412,15 @@ $navy: #213043;
 $green: #53A034;
 $light: #F3F5E5;
 
+// Filled square in the state's colour (--c, set inline) with a lighter band at the
+// top that fades out by 60% of the height: the "traffic light" look of the original
+// GEO-TREES site map. Used by the map's bars and the legend.
+@mixin traffic-light {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 60%),
+    var(--c);
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -455,8 +465,8 @@ $light: #F3F5E5;
 // The marker element itself sits on the site's true position (BAR size, centred);
 // .site-marker-body is moved by layoutMarkers() when bars would overlap.
 .site-marker {
-  width: 20px; // BAR in the script
-  height: 6px;
+  width: 30px; // BAR in the script
+  height: 10px;
   background: none;
   border: 0;
   overflow: visible;
@@ -480,20 +490,21 @@ $light: #F3F5E5;
   position: absolute;
   inset: 0;
   display: flex;
-  gap: 1px;
-  // shadow follows the squares' shapes, so they stand out on any background
-  filter: drop-shadow(0 0.5px 1.5px rgba(33, 48, 67, 0.6));
+  // thin white outline, so the bar stands out on the map and on satellite images
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.95);
   transition: transform 0.15s ease-out;
 }
+// a filled "traffic light" square: --c is the state's colour, set inline
 .site-bar-square {
   flex: 1;
-  // thinner outline than elsewhere: the squares are only 6 px
-  &.fill-empty, &.fill-half { box-shadow: inset 0 0 0 1px var(--c); }
+  @include traffic-light;
+  // faint divider between two squares
+  & + & { box-shadow: inset 1px 0 rgba(255, 255, 255, 0.25); }
 }
 .site-marker:hover .site-bar,
 .site-marker:focus-visible .site-bar,
 .site-marker.selected .site-bar {
-  transform: scale(1.2); // grows 2.5 px per side: less than the spacing kept by layoutMarkers()
+  transform: scale(1.15); // grows 2.25 px per side: less than the spacing kept by layoutMarkers()
 }
 .site-marker.selected .site-bar {
   outline: 1.5px solid $navy;
@@ -504,12 +515,11 @@ $light: #F3F5E5;
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 4px;
-  height: 4px;
-  margin: -2px 0 0 -2px;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
   border-radius: 50%;
-  background: $navy;
-  box-shadow: 0 0 0 1px #fff;
+  background: #000;
   opacity: 0;
 }
 .site-marker-leader {
@@ -518,14 +528,14 @@ $light: #F3F5E5;
   top: 50%;
   height: 1px;
   margin-top: -0.5px;
-  background: $navy;
+  background: #555;
   transform-origin: 0 50%;
   opacity: 0;
   transition: width 0.25s ease-out, transform 0.25s ease-out;
 }
 .site-leader {
-  width: 20px; // BAR in the script
-  height: 6px;
+  width: 30px; // BAR in the script
+  height: 10px;
   background: none;
   border: 0;
   overflow: visible;
@@ -537,18 +547,14 @@ $light: #F3F5E5;
 }
 .site-marker-label {
   position: absolute;
-  bottom: 12px; // bar height + gap (BAR.height + LABEL.gap in the script)
+  bottom: 13px; // bar height + gap (BAR.height + LABEL.gap in the script)
   left: 50%;
   transform: translateX(-50%);
-  padding: 3px 9px;
-  background: #fff;
-  border-radius: 3px;
-  box-shadow: 0 0 14px rgba(33, 48, 67, 0.35);
-  font-family: "Lato-Bold", sans-serif;
-  font-size: 12px;
-  line-height: 16px;
+  // plain bold text with a white halo, as on the original GEO-TREES site map
+  font: bold 10.5px/14px Arial, Helvetica, sans-serif; // LABEL.font in the script
   white-space: nowrap;
-  color: $navy;
+  color: #1a1a1a;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s ease-out;
@@ -618,19 +624,7 @@ $light: #F3F5E5;
   width: 10px;
   height: 10px;
   flex: none;
-}
-// State shown by fill level as well as colour (see MEASUREMENT_STATES in config.js):
-// --c is the state's colour, set inline
-.fill-empty {
-  background: #fff;
-  box-shadow: inset 0 0 0 1.5px var(--c);
-}
-.fill-half {
-  background: linear-gradient(to top, var(--c) 50%, #fff 50%);
-  box-shadow: inset 0 0 0 1.5px var(--c);
-}
-.fill-full {
-  background: var(--c);
+  @include traffic-light;
 }
 
 .sites-map-legend {
