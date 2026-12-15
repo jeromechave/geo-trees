@@ -111,6 +111,15 @@ try another OpenFreeMap style (`positron`, `bright`), set
 `.env.local`. Browsers without WebGL (rare) cannot show the map; they get a message,
 and the site directory below it still works.
 
+The background map shows **no names** (countries, cities, seas, roads), so the sites'
+own names stay readable. OpenFreeMap has no style without names; the site removes
+them (all `symbol` layers of the style) as the style loads. To show them again, set
+`VITE_MAP_LABELS=true` in `.env.local`.
+
+The map offers three backgrounds: **Outdoors** (the default: OpenFreeMap's Liberty
+style, with colours for land cover and relief), **Positron** (OpenFreeMap's light
+grey style, close to the original GEO-TREES map) and **Satellite** (below).
+
 "Satellite" is [EOX's Sentinel-2 cloudless](https://cloudless.eox.at) mosaic
 of 2024, also with no account or API key. Its licence (CC BY-NC-SA 4.0 for the
 2018 and later years) allows **non-commercial use only**, with attribution. The

@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.1.11 (2026-12-12)
+
+### Changed
+- Sites map: overlapping bars and names push each other apart in the direction
+  from one to the other (relative to their size), instead of always along the axis
+  of least overlap. Crowded spots now spread out around their sites, left, right
+  and diagonally, instead of piling up in a vertical column. A spring keeps each
+  bar as close to its site as the others allow; bars also move off other sites'
+  dots. Leader lines may pass under other bars (`src/lib/repel.js`).
+
+## 2.1.10 (2026-12-12)
+
+### Changed
+- Sites map: site names appear from zoom 1.8 (was 3), i.e. on a view from the
+  Americas to Australia on a desktop screen, one zoom step in from the opening view.
+
+## 2.1.9 (2026-12-12)
+
+### Added
+- Sites map: a third background, "Positron" (OpenFreeMap's light grey style, close
+  to the original GEO-TREES map), between "Outdoors" (still the default) and
+  "Satellite". It shows no place names either.
+
+## 2.1.8 (2026-12-11)
+
+### Changed
+- Sites map: the background map no longer shows place names (countries, cities,
+  seas, road numbers, points of interest), so the map is less crowded around the
+  sites' names. Land, sea, borders, rivers and roads are unchanged. OpenFreeMap has
+  no style without names, so they are removed as the style loads (MapLibre
+  `transformStyle`). `VITE_MAP_LABELS=true` in `.env.local` shows them again.
+
 ## 2.1.7 (2026-12-11)
 
 ### Changed

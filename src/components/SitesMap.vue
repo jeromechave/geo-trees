@@ -112,7 +112,7 @@
 
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import { MAP_LAYERS, MEASUREMENT_STATES, MEASUREMENTS } from '@/config'
+import { MAP_LABELS, MAP_LAYERS, MEASUREMENT_STATES, MEASUREMENTS } from '@/config'
 import { linkLabels, loadMapSites, slugify } from '@/lib/sheets'
 import { loadMapLibre, supportsWebGL } from '@/lib/maplibre'
 import { repel } from '@/lib/repel'
@@ -123,10 +123,11 @@ const props = defineProps({
 })
 const emit = defineEmits(['sites-loaded', 'show-in-directory'])
 
-// Site names appear from this zoom level: a regional view (about 110° of longitude
-// across a desktop map). Lower values show names on wider views, at the cost of
-// bars pushed further from their sites in dense regions (India, South-East Asia).
-const LABEL_ZOOM = 3
+// Site names appear from this zoom level: on a desktop map, a view from the Americas
+// to Australia (about 240° of longitude across 1300 px), one zoom step in from the
+// opening view. Lower values show names on wider views, at the cost of bars pushed
+// further from their sites in dense regions (India, South-East Asia).
+const LABEL_ZOOM = 1.8
 
 // Size of a site's bar in pixels (keep in sync with .site-bar in the styles)
 // 3 filled squares of 10 × 10 px side by side, with a thin white outline
@@ -178,8 +179,16 @@ function styleFor(layer) {
   }
 }
 
+// Removes the background map's names (place names, road numbers, points of interest):
+// in a MapLibre style they are all "symbol" layers. Land, sea, borders, rivers and
+// roads stay. MAP_LABELS (config.js) keeps them.
+function withoutLabels(previous, next) {
+  if (MAP_LABELS) return next
+  return { ...next, layers: next.layers.filter((layer) => layer.type !== 'symbol') }
+}
+
 watch(activeLayer, (id) => {
-  if (map.value) map.value.setStyle(styleFor(MAP_LAYERS.find((layer) => layer.id === id)), { diff: false })
+  if (map.value) map.value.setStyle(styleFor(MAP_LAYERS.find((layer) => layer.id === id)), { diff: false, transformStyle: withoutLabels })
 })
 
 // ---------- site markers ----------
@@ -243,7 +252,8 @@ function layoutMarkers() {
     if (!withLabels) return { x: point.x, y: point.y, width: BAR.width, height: BAR.height }
     // the box covers the bar and the name above it
     const height = BAR.height + LABEL.gap + LABEL.height
-    return { x: point.x, y: point.y - (height - BAR.height) / 2, width: Math.max(BAR.width, labelWidth(site)), height }
+    const dotOffsetY = (height - BAR.height) / 2 // the site's dot is at the bar, below the name
+    return { x: point.x, y: point.y - dotOffsetY, width: Math.max(BAR.width, labelWidth(site)), height, dotOffsetY }
   })
   // 5 px between bars, so a hovered or selected (enlarged) bar never touches another
   const offsets = repel(items, { gap: 5 })
@@ -361,6 +371,7 @@ onMounted(async () => {
     map.value = new maplibregl.Map({
       container: mapElement.value,
       style: styleFor(MAP_LAYERS[0]),
+      transformStyle: withoutLabels,
       center: [0, 10],
       zoom: 1.5,
       minZoom: -1, // low enough for all sites to fit on a phone screen
