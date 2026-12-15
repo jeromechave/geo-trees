@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.13 (2026-12-12)
+
+### Changed
+- About page: the governance figure is rebuilt as part of the page
+  (`src/components/GovernanceFigure.vue`) instead of a picture, in a horizontal
+  layout: External Advisory Committee, then the GEO-TREES bodies (Executive Board
+  with the Scientific Advisory Board, Biomass Reference Measurement Sites, Data
+  Component), then Users. Its text stays sharp and readable at any size; below
+  1080 px wide the same boxes are stacked. "data.geo-trees.org" is now a link.
+- `src/assets/governance-image-2.png` is removed; the three round icons are now
+  separate files (`icon-plot.png`, `icon-als.png`, `icon-tls.png`).
+
 ## 2.1.12 (2026-12-12)
 
 ### Added

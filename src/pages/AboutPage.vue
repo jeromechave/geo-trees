@@ -12,7 +12,7 @@
     <div class="content-section section-light">
       <div class="content-wrapper">
         <h2>Governance</h2>
-        <img loading="lazy" decoding="async" class="center" src="@/assets/governance-image-2.png" alt="GEO-TREES governance structure"/>
+        <GovernanceFigure />
       </div>
     </div>
 
@@ -101,6 +101,7 @@
 <script setup>
 import { computed } from 'vue'
 import SiteHeader from '@/components/SiteHeader.vue'
+import GovernanceFigure from '@/components/GovernanceFigure.vue'
 import SheetError from '@/components/SheetError.vue'
 import { useSheet } from '@/composables/useSheet'
 import { loadAbout, splitItems } from '@/lib/sheets'
@@ -134,11 +135,6 @@ const splitList = splitItems // "a; b" -> ['a', 'b']
   #content{
     .content-section{
       .content-wrapper{
-        .center{
-          width: 100%;
-          max-width: 800px;
-          margin: 0 auto;
-        }
         a{ 
           text-decoration: none;
           font-family: "Lato-Regular";
