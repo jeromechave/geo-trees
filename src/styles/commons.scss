@@ -1,11 +1,15 @@
 #app {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  // a column filling the window: the content grows, so the footer sits at the bottom
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   #content{
     width: 100%;
     background-color:#fff;
     height: auto;
-    min-height: calc(100vh - 50px);
+    flex: 1 0 auto;
     text-align: center;
     padding-top: 50px;
     .content-section{
