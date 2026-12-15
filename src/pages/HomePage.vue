@@ -78,7 +78,7 @@ const base = import.meta.env.BASE_URL
           text-align: left;
           width: 100%;
           span{
-            display: inline-block;
+            display: block;
             text-align: left;
             font-size: 18px;
             color: #213043;
@@ -87,6 +87,8 @@ const base = import.meta.env.BASE_URL
             line-height: 1.75;
             // about 70 characters per line, as .default-text in commons.scss
             max-width: 70ch;
+            margin-left: auto;
+            margin-right: auto;
             a{
               color: #53A034;
               text-decoration: none;
