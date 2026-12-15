@@ -38,9 +38,6 @@
           line-height: 1.75;
           color: #213043;
           display: block;
-          // Keep lines to about 70 characters, easier to read than the 150 of the
-          // full 1130 px column. Images and maps keep the full width.
-          max-width: 70ch;
           a{
             color: #213043;
           }
